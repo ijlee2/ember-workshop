@@ -1,7 +1,7 @@
 import type { TOC } from '@ember/component/template-only';
 import { t } from 'ember-intl';
 import { pageTitle } from 'ember-page-title';
-import { UiPage } from 'my-addon';
+import { UiFormInput, UiPage } from 'my-addon';
 import ProductsProductCard from 'my-app/components/products/product/card.gts';
 import type ProductsController from 'my-app/controllers/products';
 import type { Model } from 'my-app/routes/products';
@@ -22,7 +22,16 @@ interface ProductsSignature {
     <div class={{styles.container}}>
       <search class={{styles.search}}>
         <div class={{styles.filters}}>
-          Filters go here
+          <div class={{styles.filter}}>
+            <UiFormInput
+              @data={{hash name=@controller.name}}
+              @key="name"
+              @label={{t "routes.products.filter-by.name.label"}}
+              @onUpdate={{@controller.updateQueryParameters}}
+              @placeholder={{t "routes.products.filter-by.name.placeholder"}}
+              @type="search"
+            />
+          </div>
         </div>
 
         <div class={{styles.list}}>
