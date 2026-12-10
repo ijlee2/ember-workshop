@@ -1,5 +1,6 @@
 import type { TOC } from '@ember/component/template-only';
 import { pageTitle } from 'ember-page-title';
+import ProductsProductDetails from 'my-app/components/products/product/details.gts';
 import type { Model } from 'my-app/routes/products/product';
 
 import styles from './product.module.css';
@@ -15,6 +16,6 @@ interface ProductsProductSignature {
   {{pageTitle @model.name}}
 
   <div class={{styles.product-details}}>
-    {{@model.name}}
+    <ProductsProductDetails @product={{@model}} />
   </div>
 </template> satisfies TOC<ProductsProductSignature>;
