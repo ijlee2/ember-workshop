@@ -1,0 +1,96 @@
+html {
+  font-size: 16px;
+  height: 100%;
+}
+
+body {
+  background-color: #020e1c;
+  color: #eee;
+  font-family: Raleway, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  height: 100%;
+  letter-spacing: 0.03rem;
+  margin: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: #7fc0f5;
+  text-decoration: none;
+}
+
+button {
+  background-color: transparent;
+  border: 0.0625rem solid rgb(247 252 251 / 50%);
+  color: #eee;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input {
+  background-color: #fff;
+  font-family: Raleway, sans-serif;
+  font-size: 1rem;
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+select {
+  background-color: #fff;
+  font-family: Raleway, sans-serif;
+  font-size: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+textarea {
+  background-color: #fff;
+  font-family: Raleway, sans-serif;
+  font-size: 1rem;
+}
+
+th,
+td {
+  border: 0.0625rem solid rgb(112 128 144 / 100%);
+  padding: 0.25rem 0.5rem;
+}
+
+ul {
+  list-style-type: none;
+}

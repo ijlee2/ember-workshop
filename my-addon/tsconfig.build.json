@@ -1,0 +1,41 @@
+{
+  "extends": "@ijlee2-frontend-configs/typescript/ember-addon",
+  "compilerOptions": {
+    "declarationDir": "declarations",
+    "exactOptionalPropertyTypes": false,
+    "rootDir": "./src",
+    "rewriteRelativeImportExtensions": true,
+    "types": ["@glint/ember-tsc/types", "ember-source/types"]
+  },
+  "include": ["src/**/*"],
+  "contentMappers": [
+    {
+      "extensions": [".gjs", ".gts"],
+      "options": {
+        "additionalSpecialForms": {
+          "globals": {
+            "and": "&&",
+            "eq": "===",
+            "not": "!",
+            "neq": "!==",
+            "or": "||"
+          },
+          "imports": {
+            "@ember/helper": {
+              "and": "&&",
+              "eq": "===",
+              "not": "!",
+              "neq": "!==",
+              "or": "||"
+            }
+          }
+        }
+      },
+      "outputExtensions": {
+        ".gjs": ".js",
+        ".gts": ".js"
+      },
+      "package": "ember-content-mapper"
+    }
+  ]
+}

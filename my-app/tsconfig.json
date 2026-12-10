@@ -1,0 +1,54 @@
+{
+  "extends": "@ijlee2-frontend-configs/typescript/ember-app",
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": false,
+    "paths": {
+      "my-app/tests/*": ["./tests/*"],
+      "my-app/*": ["./app/*"],
+      "*": ["./types/*"]
+    },
+    "rootDir": ".",
+    "types": [
+      "@ember-intl/vite/virtual",
+      "@embroider/core/virtual",
+      "@glint/ember-tsc/types",
+      "@types/qunit",
+      "@types/sinon",
+      "ember-source/types",
+      "vite/client"
+    ]
+  },
+  "include": [
+    "app/**/*",
+    "mirage/**/*",
+    "tests/**/*",
+    "types/**/*",
+    "**/*.mts"
+  ],
+  "contentMappers": [
+    {
+      "extensions": [".gjs", ".gts"],
+      "options": {
+        "additionalSpecialForms": {
+          "globals": {
+            "and": "&&",
+            "eq": "===",
+            "not": "!",
+            "neq": "!==",
+            "or": "||"
+          },
+          "imports": {
+            "@ember/helper": {
+              "and": "&&",
+              "eq": "===",
+              "not": "!",
+              "neq": "!==",
+              "or": "||"
+            }
+          }
+        }
+      },
+      "package": "ember-content-mapper"
+    }
+  ]
+}
