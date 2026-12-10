@@ -1,0 +1,93 @@
+.container {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "image-container"
+    "body"
+    "actions";
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  height: calc(100% - 2rem) !important;
+  padding: 1rem;
+  position: relative;
+  width: calc(100% - 2rem) !important;
+}
+
+.container:hover {
+  transform: translateY(-0.25rem);
+  transition: all 0.25s;
+}
+
+.header {
+  grid-area: header;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.image-container {
+  grid-area: image-container;
+  max-height: 6rem;
+  max-width: 8rem;
+}
+
+.body {
+  grid-area: body;
+  margin-top: 1rem;
+}
+
+.description,
+.price {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  grid-area: actions;
+  margin-top: 1rem;
+}
+
+.link {
+  background: transparent;
+  color: #7fc0f5;
+  font-size: 0.875rem;
+}
+
+.link::after {
+  content: "";
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.link:focus {
+  outline: 0;
+}
+
+.link:focus::after {
+  border-radius: 2px;
+  outline: solid -webkit-focus-ring-color;
+  outline-offset: 4px;
+}
+
+.container[data-container-query-wide] {
+  column-gap: 1.5rem;
+  grid-template-areas:
+    "image-container header"
+    "image-container body"
+    "image-container actions";
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+}
+
+.container[data-container-query-wide] .body {
+  margin-top: 0;
+}
