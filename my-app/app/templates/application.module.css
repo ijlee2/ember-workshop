@@ -1,0 +1,53 @@
+.application {
+  color: #eee;
+  display: grid;
+  grid-template-areas:
+    ". header ."
+    "main main main"
+    ". footer .";
+  grid-template-columns: 1fr minmax(auto, 75rem) 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  overflow: hidden;
+  width: 100vw;
+}
+
+.header {
+  grid-area: header;
+  overflow-x: auto;
+}
+
+.main {
+  background-color: rgb(255 255 255 / 4.5%);
+  border-bottom: 0.0625rem solid rgb(48 48 48 / 85%);
+  border-top: 0.0625rem solid rgb(48 48 48 / 85%);
+  display: flex;
+  grid-area: main;
+  justify-content: center;
+  overflow-y: hidden;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  max-width: 75rem;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.footer {
+  align-items: center;
+  display: flex;
+  grid-area: footer;
+  justify-content: center;
+  min-height: 2.375rem;
+}
+
+.copyright {
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+}
+
+.copyright a {
+  color: rgb(128 191 255 / 90%);
+}
