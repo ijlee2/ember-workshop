@@ -1,0 +1,18 @@
+.list {
+  align-items: center;
+  display: flex;
+  list-style-type: none;
+}
+
+.link {
+  display: inline-block;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:global(.active) {
+  background-color: #15202d;
+  color: #eee;
+}
