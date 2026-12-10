@@ -1,5 +1,6 @@
 import { getOwner } from '@ember/owner';
 import Component from '@glimmer/component';
+import perform from 'ember-concurrency/helpers/perform';
 import { t } from 'ember-intl';
 import { pageTitle } from 'ember-page-title';
 import { UiForm, UiPage } from 'my-addon';
@@ -25,7 +26,7 @@ export default class FormRoute extends Component<FormSignature> {
       <UiForm
         @data={{this.contactMe.initialData}}
         @instructions={{t "routes.form.contact-me-form.instructions"}}
-        @onSubmit={{this.contactMe.submitData}}
+        @onSubmit={{perform this.contactMe.submitData}}
         @title={{t "routes.form.contact-me-form.title"}}
         as |F|
       >
