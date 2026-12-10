@@ -30,7 +30,7 @@ interface ProductsSignature {
             <div>
               <ProductsProductCard
                 @product={{product}}
-                @redirectTo="products.product"
+                @redirectTo="product-details"
               />
             </div>
           {{else}}
