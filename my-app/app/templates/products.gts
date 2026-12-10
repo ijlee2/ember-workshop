@@ -1,8 +1,9 @@
 import type { TOC } from '@ember/component/template-only';
+import { sortBy } from '@nullvoxpopuli/ember-composable-helpers';
 import perform from 'ember-concurrency/helpers/perform';
 import { t } from 'ember-intl';
 import { pageTitle } from 'ember-page-title';
-import { UiFormInput, UiPage } from 'my-addon';
+import { UiFormInput, UiFormSelect, UiPage } from 'my-addon';
 import ProductsProductCard from 'my-app/components/products/product/card.gts';
 import type ProductsController from 'my-app/controllers/products';
 import experiment from 'my-app/helpers/experiment';
@@ -34,10 +35,23 @@ interface ProductsSignature {
               @type="search"
             />
           </div>
+
+          <div class={{styles.filter}}>
+            <UiFormSelect
+              @data={{hash sortBy=@controller.sortBy}}
+              @key="sortBy"
+              @label={{t "routes.products.sort-by.label"}}
+              @onUpdate={{perform @controller.updateQueryParameters}}
+              @options={{@controller.options}}
+            />
+          </div>
         </div>
 
         <div class={{styles.list}}>
-          {{#each @model as |product|}}
+          {{#each
+            (sortBy (if @controller.sortBy @controller.sortBy "") @model)
+            as |product|
+          }}
             <div>
               <ProductsProductCard
                 @product={{product}}
