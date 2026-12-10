@@ -13,7 +13,21 @@ type Params = {
 };
 
 export default class ProductsProductRoute extends Route {
+  @service declare experiments: Services['experiments'];
   @service declare router: Services['router'];
+
+  get showDetailsOnSamePage(): boolean {
+    return this.experiments.getVariant('nest-product-details') === 'v1';
+  }
+
+  beforeModel(transition: any): void {
+    const { id } = transition.to.params;
+
+    if (!this.showDetailsOnSamePage) {
+      this.router.replaceWith('product-details', id);
+      return;
+    }
+  }
 
   model(params: Params): Model {
     const { id } = params;
