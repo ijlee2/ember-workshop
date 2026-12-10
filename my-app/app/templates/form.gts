@@ -1,10 +1,10 @@
-import { action } from '@ember/object';
-import { type Registry as Services, service } from '@ember/service';
+import { getOwner } from '@ember/owner';
 import Component from '@glimmer/component';
 import { t } from 'ember-intl';
 import { pageTitle } from 'ember-page-title';
 import { UiForm, UiPage } from 'my-addon';
 import type { Model } from 'my-app/routes/form';
+import { ContactMe } from 'my-app/utils/routes/form';
 
 import styles from './form.module.css';
 
@@ -16,33 +16,16 @@ interface FormSignature {
 }
 
 export default class FormRoute extends Component<FormSignature> {
-  @service declare api: Services['api'];
-
-  get initialData(): Record<string, unknown> {
-    return {
-      donation: undefined,
-      email: undefined,
-      message: 'I 🧡 container queries!',
-      name: undefined,
-      subscribe: true,
-    };
-  }
-
-  @action async submitData(data: Record<string, unknown>): Promise<void> {
-    await this.api.post('/contact-me', {
-      data,
-      type: 'contact-form',
-    });
-  }
+  contactMe = new ContactMe(getOwner(this)!);
 
   <template>
     {{pageTitle (t "routes.form.title")}}
 
     <UiPage @title={{t "routes.form.title"}}>
       <UiForm
-        @data={{this.initialData}}
+        @data={{this.contactMe.initialData}}
         @instructions={{t "routes.form.contact-me-form.instructions"}}
-        @onSubmit={{this.submitData}}
+        @onSubmit={{this.contactMe.submitData}}
         @title={{t "routes.form.contact-me-form.title"}}
         as |F|
       >
