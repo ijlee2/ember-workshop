@@ -1,4 +1,5 @@
 import { action } from '@ember/object';
+import { type Registry as Services, service } from '@ember/service';
 import Component from '@glimmer/component';
 import { t } from 'ember-intl';
 import { pageTitle } from 'ember-page-title';
@@ -15,6 +16,8 @@ interface FormSignature {
 }
 
 export default class FormRoute extends Component<FormSignature> {
+  @service declare api: Services['api'];
+
   get initialData(): Record<string, unknown> {
     return {
       donation: undefined,
@@ -25,8 +28,11 @@ export default class FormRoute extends Component<FormSignature> {
     };
   }
 
-  @action submitData(data: Record<string, unknown>): void {
-    console.table(data);
+  @action async submitData(data: Record<string, unknown>): Promise<void> {
+    await this.api.post('/contact-me', {
+      data,
+      type: 'contact-form',
+    });
   }
 
   <template>
