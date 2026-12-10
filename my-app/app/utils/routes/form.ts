@@ -5,6 +5,7 @@ import { dropTask } from 'ember-concurrency';
 
 export class ContactMe {
   @service declare api: Services['api'];
+  @service declare experiments: Services['experiments'];
 
   submitData = dropTask(
     async (data: Record<string, unknown>): Promise<void> => {
@@ -16,13 +17,25 @@ export class ContactMe {
   );
 
   get initialData(): Record<string, unknown> {
+    if (this.showSubscribe) {
+      return {
+        email: undefined,
+        message: 'I 🧡 container queries!',
+        name: undefined,
+        subscribe: true,
+      };
+    }
+
     return {
       donation: undefined,
       email: undefined,
       message: 'I 🧡 container queries!',
       name: undefined,
-      subscribe: true,
     };
+  }
+
+  get showSubscribe(): boolean {
+    return this.experiments.getVariant('subscribe-to-ember-times') === 'v1';
   }
 
   constructor(owner: Owner) {
