@@ -4,6 +4,8 @@ import { pageTitle } from 'ember-page-title';
 import { UiPage } from 'my-addon';
 import type ProductsController from 'my-app/controllers/products';
 
+import styles from './products.module.css';
+
 interface ProductsSignature {
   Args: {
     controller: ProductsController;
@@ -15,6 +17,20 @@ interface ProductsSignature {
   {{pageTitle (t "routes.products.title")}}
 
   <UiPage @title={{t "routes.products.title"}}>
-    {{outlet}}
+    <div class={{styles.container}}>
+      <search class={{styles.search}}>
+        <div class={{styles.filters}}>
+          Filters go here
+        </div>
+
+        <div class={{styles.list}}>
+          List goes here
+        </div>
+      </search>
+
+      <div class={{styles.product-details}}>
+        {{outlet}}
+      </div>
+    </div>
   </UiPage>
 </template> satisfies TOC<ProductsSignature>;
