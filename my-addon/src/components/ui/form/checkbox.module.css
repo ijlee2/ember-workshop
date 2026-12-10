@@ -1,50 +1,10 @@
 .checkbox {
-  align-items: center;
-  background-color: white;
   border: 0.125rem solid transparent;
   cursor: pointer;
-  display: flex;
   height: 1.25rem;
-  justify-content: center;
-  position: relative;
   width: 1.25rem;
-}
-
-.checkbox::after {
-  content: "";
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-}
-
-.checkbox:focus {
-  outline: 0;
-}
-
-.checkbox:focus::after {
-  border-radius: 1px;
-  outline: solid -webkit-focus-ring-color;
-  outline-offset: 2px;
-}
-
-.checkbox:not(:focus) {
-  border-color: transparent;
-}
-
-.checkmark-icon {
-  color: white;
-}
-
-.checkbox.is-checked {
-  background-color: #1976d2;
 }
 
 .is-disabled {
   composes: is-disabled from "./input.module.css";
-}
-
-.is-disabled .checkmark-icon {
-  color: #546e7a;
 }

@@ -1,4 +1,3 @@
-import { concat, or } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action, get } from '@ember/object';
 import Component from '@glimmer/component';
@@ -51,12 +50,6 @@ export default class UiFormCheckbox extends Component<UiFormCheckboxSignature> {
     onUpdate({ key, value });
   }
 
-  @action updateValueByPressingSpace(event: KeyboardEvent): void {
-    if (event.code === 'Space' || event.key === 'Space') {
-      this.updateValue();
-    }
-  }
-
   <template>
     <UiFormField
       @errorMessage={{this.errorMessage}}
@@ -64,7 +57,7 @@ export default class UiFormCheckbox extends Component<UiFormCheckboxSignature> {
       @isWide={{@isWide}}
     >
       <:label as |l|>
-        <label data-test-label id={{concat l.inputId "-label"}}>
+        <label data-test-label for={{l.inputId}}>
           {{@label}}
 
           {{#if @isRequired}}
@@ -76,28 +69,21 @@ export default class UiFormCheckbox extends Component<UiFormCheckboxSignature> {
       </:label>
 
       <:field as |f|>
-        <span
-          aria-checked={{if this.isChecked "true" "false"}}
-          aria-disabled={{if @isDisabled "true" "false"}}
-          aria-labelledby={{concat f.inputId "-label"}}
-          aria-readonly={{if @isReadOnly "true" "false"}}
-          aria-required={{if @isRequired "true" "false"}}
+        <input
+          checked={{this.isChecked}}
           class={{local
             styles
             "checkbox"
-            (if this.isChecked "is-checked")
             (if (or @isDisabled @isReadOnly) "is-disabled")
           }}
           data-test-field={{@label}}
-          role="checkbox"
-          tabindex={{unless @isDisabled "0"}}
-          {{on "click" this.updateValue}}
-          {{on "keypress" this.updateValueByPressingSpace}}
-        >
-          {{#if this.isChecked}}
-            <span aria-hidden="true" class={{styles.checkmark-icon}}>✔</span>
-          {{/if}}
-        </span>
+          disabled={{@isDisabled}}
+          id={{f.inputId}}
+          readonly={{@isReadOnly}}
+          required={{@isRequired}}
+          type="checkbox"
+          {{on "change" this.updateValue}}
+        />
       </:field>
     </UiFormField>
   </template>

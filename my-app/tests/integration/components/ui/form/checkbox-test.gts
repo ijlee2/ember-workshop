@@ -2,7 +2,7 @@ import {
   click,
   render,
   type TestContext as BaseTestContext,
-  triggerKeyEvent,
+  triggerEvent,
 } from '@ember/test-helpers';
 import { UiFormCheckbox } from 'my-addon';
 import { UiForm } from 'my-addon/test-support';
@@ -38,13 +38,12 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
 
     assert
       .dom('[data-test-field]')
-      .hasAria('checked', 'true')
-      .hasAria('disabled', 'false')
-      .hasAria('readonly', 'false')
-      .hasAria('required', 'false')
-      .hasAttribute('role', 'checkbox')
-      .hasAttribute('tabindex', '0')
-      .hasTagName('span');
+      .isChecked()
+      .isEnabled()
+      .doesNotHaveAttribute('readonly')
+      .isNotRequired()
+      .hasAttribute('type', 'checkbox')
+      .hasTagName('input');
 
     assert.dom('[data-test-error-message]').doesNotExist();
   });
@@ -66,8 +65,7 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
 
     assert
       .dom('[data-test-field]')
-      .doesNotHaveAttribute('tabindex')
-      .hasAria('disabled', 'true')
+      .isDisabled()
       .hasStyle({ cursor: 'not-allowed' });
   });
 
@@ -86,11 +84,7 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
       </template>,
     );
 
-    assert
-      .dom('[data-test-field]')
-      .hasAria('checked', 'true')
-      .hasAria('readonly', 'true')
-      .hasAttribute('tabindex', '0');
+    assert.dom('[data-test-field]').isChecked().hasAttribute('readonly');
   });
 
   test('We can pass @isRequired to require a value', async function (this: TestContext, assert) {
@@ -110,7 +104,7 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
 
     assert.dom('[data-test-label]').hasText('Subscribe to The Ember Times? *');
 
-    assert.dom('[data-test-field]').hasAria('required', 'true');
+    assert.dom('[data-test-field]').isRequired();
   });
 
   test('We can click on the checkbox to toggle the value', async function (this: TestContext, assert) {
@@ -131,7 +125,7 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
     // Click the checkbox
     await click('[data-test-field]');
 
-    assert.dom('[data-test-field]').hasAria('checked', 'false');
+    assert.dom('[data-test-field]').isNotChecked();
 
     assert
       .dom('[data-test-error-message]')
@@ -142,7 +136,7 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
     // Click the checkbox again
     await click('[data-test-field]');
 
-    assert.dom('[data-test-field]').hasAria('checked', 'true');
+    assert.dom('[data-test-field]').isChecked();
 
     assert.dom('[data-test-error-message]').doesNotExist();
 
@@ -165,9 +159,9 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
     );
 
     // Press the Space key
-    await triggerKeyEvent('[data-test-field]', 'keypress', 'Space');
+    await triggerEvent('[data-test-field]', 'change');
 
-    assert.dom('[data-test-field]').hasAria('checked', 'false');
+    assert.dom('[data-test-field]').isNotChecked();
 
     assert
       .dom('[data-test-error-message]')
@@ -176,9 +170,9 @@ module('Integration | Component | ui/form/checkbox', function (hooks) {
     assert.false(parent.data['subscribe']);
 
     // Press the Space key again
-    await triggerKeyEvent('[data-test-field]', 'keypress', 'Space');
+    await triggerEvent('[data-test-field]', 'change');
 
-    assert.dom('[data-test-field]').hasAria('checked', 'true');
+    assert.dom('[data-test-field]').isChecked();
 
     assert.dom('[data-test-error-message]').doesNotExist();
 
