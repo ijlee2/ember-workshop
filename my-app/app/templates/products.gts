@@ -5,6 +5,7 @@ import { pageTitle } from 'ember-page-title';
 import { UiFormInput, UiPage } from 'my-addon';
 import ProductsProductCard from 'my-app/components/products/product/card.gts';
 import type ProductsController from 'my-app/controllers/products';
+import experiment from 'my-app/helpers/experiment';
 import type { Model } from 'my-app/routes/products';
 
 import styles from './products.module.css';
@@ -40,7 +41,11 @@ interface ProductsSignature {
             <div>
               <ProductsProductCard
                 @product={{product}}
-                @redirectTo="product-details"
+                @redirectTo={{if
+                  (experiment name="nest-product-details" variant="v1")
+                  "products.product"
+                  "product-details"
+                }}
               />
             </div>
           {{else}}
