@@ -17,6 +17,7 @@ interface FormSignature {
 export default class FormRoute extends Component<FormSignature> {
   get initialData(): Record<string, unknown> {
     return {
+      donation: undefined,
       email: undefined,
       message: 'I 🧡 container queries!',
       name: undefined,
@@ -73,6 +74,19 @@ export default class FormRoute extends Component<FormSignature> {
           <F.Checkbox
             @key="subscribe"
             @label={{t "routes.form.contact-me-form.fields.subscribe.label"}}
+          />
+        </div>
+
+        <div class={{styles.field}}>
+          <F.Input
+            @key="donation"
+            @label={{t "routes.form.contact-me-form.fields.donation.label"}}
+            @minValue={{0}}
+            @placeholder={{t
+              "routes.form.contact-me-form.fields.donation.placeholder"
+            }}
+            @step={{10}}
+            @type="number"
           />
         </div>
       </UiForm>
